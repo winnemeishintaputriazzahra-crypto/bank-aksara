@@ -1,0 +1,218 @@
+/* =========================================================
+ * BANK AKSARA - COMPONENTS (CARDS, BUTTONS, ATM 3D, QRIS)
+ * ========================================================= */
+
+/* Primary & Secondary Gradient Buttons */
+.btn-aksara-primary {
+  background: linear-gradient(135deg, var(--aksara-deep-navy) 0%, #3743A6 60%, var(--aksara-lavender-deep) 100%);
+  color: var(--aksara-white);
+  box-shadow: 0 10px 22px -8px rgba(32, 43, 120, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-aksara-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(133, 104, 245, 0.5);
+  filter: brightness(1.06);
+}
+
+.btn-aksara-primary:active {
+  transform: translateY(0);
+}
+
+.btn-aksara-lavender {
+  background: linear-gradient(135deg, var(--aksara-lavender) 0%, var(--aksara-lavender-deep) 100%);
+  color: var(--aksara-dark-navy);
+  box-shadow: 0 10px 24px -6px rgba(165, 139, 255, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-aksara-lavender:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(165, 139, 255, 0.72);
+  filter: brightness(1.05);
+}
+
+/* Elevated Surface Card */
+.aksara-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--aksara-border-soft);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.aksara-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(165, 139, 255, 0.65);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Product Accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.accordion-item.is-open .accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-chevron {
+  transition: transform 0.25s ease;
+}
+
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* 3D ATM Card Container & Flip */
+.card-perspective-container {
+  perspective: 1100px;
+}
+
+.atm-card-3d {
+  width: 100%;
+  min-height: 248px;
+  position: relative;
+  transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.atm-card-3d.flipped {
+  transform: rotateY(180deg);
+}
+
+.atm-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow:
+    0 24px 44px -12px rgba(17, 25, 71, 0.48),
+    0 0 26px rgba(165, 139, 255, 0.25);
+}
+
+.atm-card-front {
+  background: linear-gradient(135deg, #0D143B 0%, #202B78 48%, #473FA4 82%, #7D6AE8 100%);
+  border: 1px solid rgba(220, 213, 255, 0.32);
+}
+
+.atm-card-front::before {
+  content: '';
+  position: absolute;
+  top: -55%;
+  left: -45%;
+  width: 190%;
+  height: 190%;
+  background: radial-gradient(circle, rgba(220, 213, 255, 0.26) 0%, transparent 58%);
+  transform: rotate(24deg);
+  pointer-events: none;
+}
+
+.atm-card-back {
+  background: linear-gradient(135deg, #0A0F2E 0%, #16205A 55%, #26338A 100%);
+  transform: rotateY(180deg);
+  border: 1px solid rgba(220, 213, 255, 0.25);
+}
+
+/* Card Chip & Hologram */
+.card-chip {
+  width: 46px;
+  height: 34px;
+  background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #B45309 100%);
+  border-radius: 7px;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.card-chip::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
+
+.hologram-seal {
+  width: 46px;
+  height: 32px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #DCD5FF 0%, #A58BFF 50%, #60A5FA 100%);
+  opacity: 0.92;
+  box-shadow: 0 0 12px rgba(165, 139, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #111947;
+}
+
+.card-number-emboss {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.16em;
+}
+
+/* QRIS */
+.qris-code-wrapper {
+  position: relative;
+  display: inline-block;
+  padding: 14px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -6px rgba(32, 43, 120, 0.16);
+}
+
+/* Receipt */
+.receipt-paper {
+  background-color: #FFFFFF;
+  position: relative;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -5px rgba(17, 25, 71, 0.12);
+}
+
+/* Chatbot */
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--aksara-deep-navy), #3C4BB0);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-bot {
+  background: var(--aksara-light-bg);
+  color: var(--aksara-dark-navy);
+  border: 1px solid var(--aksara-soft-lavender);
+  border-bottom-left-radius: 4px;
+}
+
+/* Print Only Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: fixed;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    width: 380px !important;
+    box-shadow: none !important;
+    border: 1px dashed #94A3B8 !important;
+  }
+}

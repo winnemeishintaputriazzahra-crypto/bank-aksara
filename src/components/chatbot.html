@@ -1,0 +1,56 @@
+<!-- ================= FLOATING AKSARA CARE CHATBOT ================= -->
+<div class="fixed bottom-6 right-6 z-50">
+  <button id="chatbot-toggle-btn" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#202B78] to-[#6B5AE0] text-white shadow-2xl flex items-center justify-center hover:scale-105 transition duration-300 ring-4 ring-[#A58BFF]/35 cursor-pointer" aria-label="Buka Aksara Care Assistant">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+    </svg>
+  </button>
+
+  <div id="chatbot-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-[#DCD5FF] overflow-hidden flex flex-col z-50">
+    <div class="bg-gradient-to-r from-[#111947] to-[#202B78] p-4 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
+          <img src="/assets/icon-bank-aksara.png" alt="Aksara Care" class="w-6 h-6 object-contain">
+        </div>
+        <div>
+          <h4 class="text-xs font-bold">Aksara Care Assistant</h4>
+          <p class="text-[10px] text-[#DCD5FF] flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Asisten Simulasi • 24 Jam
+          </p>
+        </div>
+      </div>
+      <button id="chatbot-close-btn" class="text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10 transition cursor-pointer" aria-label="Tutup Chatbot">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="chatbot-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs bg-[#F5F4FF]">
+      <div class="flex justify-start">
+        <div class="chat-bubble-bot text-xs px-3.5 py-2.5 rounded-2xl max-w-[85%] shadow-sm leading-relaxed">
+          <span class="font-bold text-[#202B78] block mb-1">Aksara Care:</span>
+          Halo! Ada yang bisa kami bantu seputar produk Simpanan, Deposito, Kredit, Ubah Data Profil, atau Pembayaran QRIS Bank Aksara?
+        </div>
+      </div>
+    </div>
+
+    <div class="p-2 border-t border-slate-100 bg-white flex gap-1.5 overflow-x-auto text-[10px] no-scrollbar">
+      <button class="chatbot-faq-chip px-2.5 py-1 rounded-full bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] font-medium whitespace-nowrap cursor-pointer">Buka Rekening</button>
+      <button class="chatbot-faq-chip px-2.5 py-1 rounded-full bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] font-medium whitespace-nowrap cursor-pointer">QRIS Aksara</button>
+      <button class="chatbot-faq-chip px-2.5 py-1 rounded-full bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] font-medium whitespace-nowrap cursor-pointer">Ubah PIN/Profil</button>
+      <button class="chatbot-faq-chip px-2.5 py-1 rounded-full bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] font-medium whitespace-nowrap cursor-pointer">Bunga Deposito</button>
+      <button class="chatbot-faq-chip px-2.5 py-1 rounded-full bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] font-medium whitespace-nowrap cursor-pointer">Produk Kredit</button>
+    </div>
+
+    <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+      <input type="text" id="chatbot-input" placeholder="Tulis pesan Anda..." class="w-full text-xs bg-[#F5F4FF] rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+      <button id="chatbot-send-btn" class="p-2.5 rounded-xl bg-[#202B78] hover:bg-[#111947] text-white transition cursor-pointer" aria-label="Kirim pesan">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

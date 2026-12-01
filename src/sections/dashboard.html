@@ -1,0 +1,315 @@
+<!-- ============================================================== -->
+<!-- TAB 1: DASHBOARD / BERANDA UTAMA                              -->
+<!-- ============================================================== -->
+<div id="tab-dashboard" class="tab-content-panel space-y-8 tab-panel-animate">
+
+  <!-- HERO / BANNER UTAMA IDENTITAS BANK AKSARA -->
+  <section class="rounded-3xl aksara-hero-gradient p-6 sm:p-10 lg:p-12 text-white relative overflow-hidden">
+    <!-- Decorative Blur Circles -->
+    <div class="aksara-blur-orb -right-16 -top-16 w-80 h-80 bg-[#A58BFF]/30"></div>
+    <div class="aksara-blur-orb -left-20 -bottom-20 w-80 h-80 bg-[#DCD5FF]/15"></div>
+
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#DCD5FF] text-xs font-semibold backdrop-blur-md border border-white/20">
+          <span class="w-2 h-2 rounded-full bg-[#A58BFF] animate-pulse"></span>
+          <span>BANK AKSARA — Akses Keuangan Sederhana dan Terpercaya</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight">
+          Solusi Keuangan Digital yang Sederhana dan Terpercaya.
+        </h1>
+
+        <p class="text-[#DCD5FF]/95 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+          Kelola kebutuhan finansial dengan lebih mudah melalui layanan perbankan digital Bank Aksara. Nikmati kemudahan menabung, deposito, pengajuan kredit, transfer, dan berbagai transaksi dalam satu platform.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button data-action="open-account-trigger" class="btn-aksara-lavender px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <span>Buka Rekening Baru</span>
+          </button>
+          <button data-action="open-qris" class="px-5 py-3.5 rounded-2xl bg-white/12 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition backdrop-blur-md border border-white/20 flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-[#DCD5FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M4 8h4m-4 4h4m-4 4h4m12-4h.01M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6z"></path></svg>
+            <span>QRIS Aksara Pay</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Decorative Logo & Glass Highlight -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center relative">
+        <div class="aksara-glass-card rounded-3xl p-6 w-full max-w-xs text-center space-y-4 animate-aksara-float">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-white/95 p-3 shadow-lg flex items-center justify-center">
+            <img src="/assets/icon-bank-aksara.png" alt="Ikon Bank Aksara" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white tracking-wide uppercase">Ekosistem Digital Terpadu</p>
+            <p class="text-[11px] text-[#DCD5FF] mt-1">Simpanan • Kredit • Transaksi • Kalkulator Deposito</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/15 text-[11px]">
+            <div class="bg-white/10 rounded-xl p-2">
+              <span class="block text-[#DCD5FF]">Bunga Deposito</span>
+              <span class="font-bold text-white">s.d 6.75% p.a.</span>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2">
+              <span class="block text-[#DCD5FF]">Plafon Kredit</span>
+              <span class="font-bold text-white">s.d Rp 500 Jt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 CORE COMPONENT TILES ================= -->
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-base sm:text-lg font-bold text-[#111947]">Layanan Utama Ekosistem Bank Aksara</h2>
+      <span class="text-xs text-[#525B88]">Pilih modul layanan</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- Box 1: Simpanan -->
+      <div data-quick-action="simpanan" class="aksara-card p-5 rounded-3xl cursor-pointer group">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5F4FF] text-[#202B78] flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-[#111947] text-base group-hover:text-[#202B78] transition">Simpanan</h3>
+            <p class="text-xs text-[#525B88]">Tabungan, Giro, Deposito</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#202B78]">
+          <span>Bunga s.d 6.75% p.a.</span>
+          <span>Lihat Detail →</span>
+        </div>
+      </div>
+
+      <!-- Box 2: Produk Kredit -->
+      <div data-quick-action="kredit" class="aksara-card p-5 rounded-3xl cursor-pointer group">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-[#202B78] flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-[#111947] text-base group-hover:text-[#202B78] transition">Produk Kredit</h3>
+            <p class="text-xs text-[#525B88]">KTA Flexi &amp; Modal UMKM</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#202B78]">
+          <span>Plafon s.d Rp 500 Juta</span>
+          <span>Ajukan Kredit →</span>
+        </div>
+      </div>
+
+      <!-- Box 3: Transfer -->
+      <div data-quick-action="transfer" class="aksara-card p-5 rounded-3xl cursor-pointer group">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5F4FF] text-[#202B78] flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-[#111947] text-base group-hover:text-[#202B78] transition">Transfer Dana</h3>
+            <p class="text-xs text-[#525B88]">Antar Bank &amp; BI-FAST</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#202B78]">
+          <span>BI-FAST Bebas Biaya</span>
+          <span>Kirim Dana →</span>
+        </div>
+      </div>
+
+      <!-- Box 4: QRIS -->
+      <div data-action="open-qris" class="aksara-card p-5 rounded-3xl cursor-pointer group">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M4 8h4m-4 4h4m-4 4h4m12-4h.01M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6z"></path></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-[#111947] text-base group-hover:text-[#202B78] transition">QRIS Aksara Pay</h3>
+            <p class="text-xs text-[#525B88]">Terima &amp; Bayar QRIS</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
+          <span>Bisa Scan &amp; Terima</span>
+          <span>Buka QRIS →</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GUEST ONBOARDING CARD ================= -->
+  <div id="guest-onboarding-banner" class="aksara-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F5F4FF] to-[#DCD5FF] flex items-center justify-center text-[#202B78] flex-shrink-0">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+      </div>
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-[#111947]">Belum Memiliki Rekening Simulasi Bank Aksara?</h3>
+        <p class="text-xs sm:text-sm text-[#525B88] mt-0.5">Buka rekening tabungan Aksara Saver secara online untuk mencoba fitur kartu ATM 3D, transfer simulasi, pembayaran tagihan, dan QRIS Aksara Pay.</p>
+      </div>
+    </div>
+    <button data-action="open-register" class="btn-aksara-primary w-full md:w-auto px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+      Buka Rekening Sekarang →
+    </button>
+  </div>
+
+  <!-- ================= USER DASHBOARD VIEW (LOGGED IN) ================= -->
+  <div id="user-dashboard-view" class="hidden space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Saldo & Rekening Widget -->
+      <div class="lg:col-span-2 aksara-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#525B88]">Rekening Tabungan Utama</span>
+              <div class="flex items-center gap-2 mt-0.5">
+                <h3 class="text-base font-bold text-[#111947] user-name-display">-</h3>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">AKTIF</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-[#525B88] block">Nomor Rekening:</span>
+              <div class="flex items-center justify-end gap-1.5 mt-0.5">
+                <span class="font-mono text-xs sm:text-sm font-bold text-[#111947] user-account-display">-</span>
+                <button data-action="copy-account" class="text-slate-400 hover:text-[#202B78] p-1 cursor-pointer" title="Salin nomor rekening">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="my-6">
+            <div class="flex items-center gap-2 text-xs text-[#525B88] mb-1">
+              <span>Saldo Efektif Simulasi</span>
+              <button data-action="toggle-balance" class="text-slate-400 hover:text-[#202B78] eye-icon-balance cursor-pointer" title="Sembunyikan/Tampilkan Saldo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              </button>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-[#111947] user-balance-display font-mono">
+              Rp 0
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#525B88]">
+              <span class="inline-flex items-center gap-1 text-[#202B78] font-semibold">
+                <svg class="w-3.5 h-3.5 text-[#A58BFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                Bebas Biaya Admin Bulanan
+              </span>
+              <span>•</span>
+              <span>BI-FAST Bebas Biaya</span>
+              <span>•</span>
+              <button data-action="open-edit-profile" class="text-[#202B78] hover:text-[#A58BFF] font-semibold underline flex items-center gap-1 cursor-pointer">
+                <span>Ubah Telp, Email &amp; PIN</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 border-t border-slate-100">
+          <button data-open-modal="modal-transfer" class="p-3 rounded-2xl bg-[#F5F4FF] hover:bg-[#DCD5FF]/70 text-[#111947] hover:text-[#202B78] text-xs font-semibold transition text-center flex flex-col items-center gap-1.5 border border-[#DCD5FF]/60 cursor-pointer">
+            <svg class="w-5 h-5 text-[#202B78]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            <span>Transfer</span>
+          </button>
+          <button data-open-modal="modal-pembayaran" class="p-3 rounded-2xl bg-[#F5F4FF] hover:bg-[#DCD5FF]/70 text-[#111947] hover:text-[#202B78] text-xs font-semibold transition text-center flex flex-col items-center gap-1.5 border border-[#DCD5FF]/60 cursor-pointer">
+            <svg class="w-5 h-5 text-[#202B78]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span>Bayar Tagihan</span>
+          </button>
+          <button data-action="open-qris" class="p-3 rounded-2xl bg-[#F5F4FF] hover:bg-[#DCD5FF]/70 text-[#111947] hover:text-[#202B78] text-xs font-semibold transition text-center flex flex-col items-center gap-1.5 border border-[#DCD5FF]/60 cursor-pointer">
+            <svg class="w-5 h-5 text-[#A58BFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M4 8h4m-4 4h4m-4 4h4m12-4h.01M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6z"></path></svg>
+            <span>QRIS Hub</span>
+          </button>
+          <button data-open-modal="modal-ewallet" class="p-3 rounded-2xl bg-[#F5F4FF] hover:bg-[#DCD5FF]/70 text-[#111947] hover:text-[#202B78] text-xs font-semibold transition text-center flex flex-col items-center gap-1.5 border border-[#DCD5FF]/60 cursor-pointer">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            <span>Top Up E-Wallet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3D ATM CARD -->
+      <div class="card-perspective-container">
+        <div id="interactive-atm-card" class="atm-card-3d">
+
+          <!-- FRONT FACE -->
+          <div class="atm-card-face atm-card-front p-6 text-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="bg-white/95 px-2.5 py-1 rounded-lg shadow-sm">
+                  <img src="/assets/logo-bank-aksara.png" alt="Bank Aksara" class="h-6 sm:h-7 object-contain">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold tracking-wider text-[#DCD5FF] uppercase">DEBIT PLATINUM</span>
+                  <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mt-3 mb-4">
+                <div class="card-chip"></div>
+                <div class="hologram-seal">GPN</div>
+              </div>
+
+              <div class="font-mono text-base sm:text-lg tracking-widest text-white font-bold card-number-emboss user-card-number-display">
+                4000 8812 •••• ••••
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-300 mt-2">
+                <div>
+                  <span class="block text-[9px] uppercase text-[#DCD5FF]">Nama Nasabah</span>
+                  <span class="font-bold text-white user-name-display truncate max-w-[170px] inline-block">-</span>
+                </div>
+                <div>
+                  <span class="block text-[9px] uppercase text-[#DCD5FF]">Valid Thru</span>
+                  <span class="font-bold text-white font-mono">12/29</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+              <button data-action="flip-card" class="text-[11px] text-[#DCD5FF] hover:text-white flex items-center gap-1 font-semibold underline cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                <span>Balik Kartu ATM</span>
+              </button>
+              <button data-action="open-edit-profile" class="text-[11px] text-[#DCD5FF] hover:text-white flex items-center gap-1 font-semibold cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                <span>Ubah PIN / Data</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div class="atm-card-face atm-card-back p-5 text-white flex flex-col justify-between">
+            <div>
+              <div class="-mx-5 h-10 bg-black mt-2 mb-4"></div>
+
+              <div class="flex items-center gap-2">
+                <div class="h-8 bg-slate-200 flex-grow rounded flex items-center px-3 font-serif italic text-slate-600 text-xs user-name-display truncate">
+                  Tanda Tangan Nasabah
+                </div>
+                <div class="h-8 w-14 bg-white text-[#111947] rounded font-mono font-bold flex items-center justify-center text-xs">
+                  882
+                </div>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-2 leading-tight">
+                Kartu simulasi milik Prototype Akademik Bank Aksara. Hubungi layanan simulasi Aksara Care 1500-888 untuk informasi lebih lanjut.
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
+              <span class="text-[10px] text-slate-300">Layanan Simulasi: 1500-888</span>
+              <button data-action="flip-card" class="text-[11px] text-[#DCD5FF] hover:text-white font-semibold underline cursor-pointer">
+                Lihat Depan Kartu
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

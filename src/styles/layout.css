@@ -1,0 +1,60 @@
+/* =========================================================
+ * BANK AKSARA - HEADER, NAVBAR, HERO & FOOTER LAYOUT
+ * ========================================================= */
+
+.aksara-top-notice {
+  background: linear-gradient(90deg, var(--aksara-dark-navy) 0%, var(--aksara-deep-navy) 100%);
+  border-bottom: 1px solid rgba(220, 213, 255, 0.15);
+}
+
+.aksara-header {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(32, 43, 120, 0.1);
+  box-shadow: 0 8px 24px -12px rgba(17, 25, 71, 0.14);
+}
+
+.aksara-nav-link {
+  position: relative;
+  color: var(--aksara-text-muted);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.aksara-nav-link:hover {
+  color: var(--aksara-deep-navy);
+  background-color: rgba(220, 213, 255, 0.35);
+}
+
+.aksara-nav-link.is-active {
+  color: var(--aksara-deep-navy);
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(220, 213, 255, 0.55) 0%, rgba(165, 139, 255, 0.22) 100%);
+  box-shadow: inset 0 -2px 0 var(--aksara-deep-navy);
+}
+
+.aksara-hero-gradient {
+  background: linear-gradient(135deg, var(--aksara-dark-navy) 0%, var(--aksara-deep-navy) 52%, #4B3FA8 85%, #6A5AE0 100%);
+  box-shadow: 0 24px 48px -16px rgba(17, 25, 71, 0.45);
+  border: 1px solid rgba(220, 213, 255, 0.22);
+}
+
+.aksara-glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 32px rgba(17, 25, 71, 0.22);
+}
+
+.aksara-footer {
+  background: linear-gradient(180deg, var(--aksara-dark-navy) 0%, #0A0F2E 100%);
+  border-top: 1px solid rgba(165, 139, 255, 0.2);
+}
+
+.aksara-blur-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}

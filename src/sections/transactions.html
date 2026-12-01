@@ -1,0 +1,106 @@
+<!-- ============================================================== -->
+<!-- TAB 4: LAYANAN TRANSAKSI & MUTASI                              -->
+<!-- ============================================================== -->
+<div id="tab-digital" class="tab-content-panel hidden space-y-8 tab-panel-animate">
+
+  <div class="aksara-hero-gradient rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+    <div class="aksara-blur-orb -right-12 -top-12 w-64 h-64 bg-[#A58BFF]/25"></div>
+    <div class="relative z-10 max-w-3xl">
+      <span class="px-3.5 py-1 rounded-full bg-white/10 text-[#DCD5FF] text-xs font-semibold border border-white/20">Digital Banking Hub</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Pusat Transaksi &amp; Pembayaran Digital</h2>
+      <p class="text-[#DCD5FF]/95 text-xs sm:text-sm mt-2 leading-relaxed">
+        Kelola seluruh transaksi keuangan Anda dengan cepat. Transfer dana antar-bank via BI-FAST, bayar tagihan rutin, terima pembayaran QRIS dari pembeli, top up dompet digital, dan cetak bukti transaksi simulasi.
+      </p>
+    </div>
+  </div>
+
+  <!-- 4 Core Transaction Trigger Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <div data-open-modal="modal-transfer" class="aksara-card p-6 rounded-3xl cursor-pointer flex flex-col justify-between">
+      <div>
+        <div class="w-12 h-12 rounded-2xl bg-[#F5F4FF] text-[#202B78] flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+        </div>
+        <h4 class="font-bold text-[#111947] text-base">Transfer Dana</h4>
+        <p class="text-xs text-[#525B88] mt-1">Kirim dana ke sesama nasabah Bank Aksara atau rekening bank lain via BI-FAST bebas biaya.</p>
+      </div>
+      <button class="btn-aksara-primary mt-4 w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">
+        Formulir Transfer →
+      </button>
+    </div>
+
+    <div data-open-modal="modal-pembayaran" class="aksara-card p-6 rounded-3xl cursor-pointer flex flex-col justify-between">
+      <div>
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-[#202B78] flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        </div>
+        <h4 class="font-bold text-[#111947] text-base">Pembayaran Tagihan</h4>
+        <p class="text-xs text-[#525B88] mt-1">Bayar listrik PLN, tagihan air PDAM Tirta Musi, BPJS Kesehatan, dan tagihan internet tepat waktu.</p>
+      </div>
+      <button class="btn-aksara-primary mt-4 w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">
+        Bayar Tagihan →
+      </button>
+    </div>
+
+    <div data-action="open-qris" class="aksara-card p-6 rounded-3xl cursor-pointer flex flex-col justify-between">
+      <div>
+        <div class="w-12 h-12 rounded-2xl bg-[#F5F4FF] text-[#8568F5] flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M4 8h4m-4 4h4m-4 4h4m12-4h.01M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6z"></path></svg>
+        </div>
+        <h4 class="font-bold text-[#111947] text-base">QRIS Aksara Pay</h4>
+        <p class="text-xs text-[#525B88] mt-1">Tampilkan QRIS Anda untuk terima bayar dari pembeli &amp; scan QRIS di toko merchant.</p>
+      </div>
+      <button class="btn-aksara-primary mt-4 w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">
+        Buka QRIS Hub →
+      </button>
+    </div>
+
+    <div data-open-modal="modal-ewallet" class="aksara-card p-6 rounded-3xl cursor-pointer flex flex-col justify-between">
+      <div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+        </div>
+        <h4 class="font-bold text-[#111947] text-base">Top Up Dompet Digital</h4>
+        <p class="text-xs text-[#525B88] mt-1">Isi saldo GoPay, OVO, DANA, ShopeePay, dan LinkAja dengan tarif murah dan instan.</p>
+      </div>
+      <button class="btn-aksara-primary mt-4 w-full py-2.5 rounded-2xl text-xs font-bold cursor-pointer">
+        Top Up E-Wallet →
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mutasi & Riwayat Transaksi Container -->
+  <div class="aksara-card rounded-3xl p-6 sm:p-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-[#111947]">Riwayat Mutasi Transaksi Rekening</h3>
+        <p class="text-xs text-[#525B88]">Catatan mutasi transaksi debet dan kredit simulasi pada rekening Anda</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <input type="text" id="search-transactions" placeholder="Cari transaksi..." class="text-xs bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-3 py-2.5 pl-8 focus:outline-none focus:ring-2 focus:ring-[#A58BFF] w-48 sm:w-56">
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </div>
+        <button id="btn-print-statement" class="px-4 py-2.5 rounded-2xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span>Cetak Rekening Koran</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 py-4 overflow-x-auto text-xs font-medium no-scrollbar">
+      <button data-filter="all" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#202B78] text-white transition whitespace-nowrap cursor-pointer">Semua Transaksi</button>
+      <button data-filter="Transfer" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#F5F4FF] text-slate-600 hover:bg-[#DCD5FF] transition whitespace-nowrap cursor-pointer">Transfer</button>
+      <button data-filter="Pembayaran" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#F5F4FF] text-slate-600 hover:bg-[#DCD5FF] transition whitespace-nowrap cursor-pointer">Tagihan</button>
+      <button data-filter="QRIS" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#F5F4FF] text-slate-600 hover:bg-[#DCD5FF] transition whitespace-nowrap cursor-pointer">QRIS</button>
+      <button data-filter="E-Wallet" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#F5F4FF] text-slate-600 hover:bg-[#DCD5FF] transition whitespace-nowrap cursor-pointer">E-Wallet</button>
+      <button data-filter="Deposito" class="tx-filter-btn px-3.5 py-1.5 rounded-xl bg-[#F5F4FF] text-slate-600 hover:bg-[#DCD5FF] transition whitespace-nowrap cursor-pointer">Deposito</button>
+    </div>
+
+    <div id="transaction-history-list" class="divide-y divide-slate-100"></div>
+  </div>
+
+</div>

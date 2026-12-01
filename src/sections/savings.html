@@ -1,0 +1,208 @@
+<!-- ============================================================== -->
+<!-- TAB 2: PRODUK SIMPANAN & KALKULATOR BUNGA DEPOSITO             -->
+<!-- ============================================================== -->
+<div id="tab-simpanan" class="tab-content-panel hidden space-y-8 tab-panel-animate">
+
+  <div class="aksara-hero-gradient rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+    <div class="aksara-blur-orb -right-12 -top-12 w-64 h-64 bg-[#A58BFF]/25"></div>
+    <div class="relative z-10 max-w-3xl">
+      <span class="px-3.5 py-1 rounded-full bg-white/10 text-[#DCD5FF] text-xs font-semibold border border-white/20">Penghimpunan Dana</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Katalog Produk Simpanan Bank Aksara</h2>
+      <p class="text-[#DCD5FF]/95 text-xs sm:text-sm mt-2 leading-relaxed">
+        Bank Aksara menghadirkan pilihan produk simpanan yang praktis dan transparan: Tabungan digital bebas biaya administrasi, rekening Giro untuk kelancaran transaksi bisnis dengan warkat, serta Deposito berjangka dengan imbal hasil kompetitif.
+      </p>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div id="simpanan-products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+  <!-- ================= KALKULATOR BUNGA DEPOSITO ================= -->
+  <section id="deposit-calculator-section" class="aksara-card rounded-3xl p-6 sm:p-8 border border-[#DCD5FF]">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#202B78] to-[#8568F5] text-white flex items-center justify-center shadow-md flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8568F5]">Simulasi Imbal Hasil</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#111947]">Kalkulator Bunga Deposito Aksara Maxima</h3>
+          <p class="text-xs text-[#525B88]">Hitung estimasi bunga kotor, pajak, bunga bersih, dan total pencairan saat jatuh tempo.</p>
+        </div>
+      </div>
+      <span class="px-3 py-1.5 rounded-full bg-[#F5F4FF] text-[#202B78] text-xs font-bold border border-[#DCD5FF] self-start md:self-center">
+        Min. Penempatan Rp 1.000.000
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+      <!-- Input Panel -->
+      <div class="lg:col-span-6 space-y-5">
+        <div>
+          <label for="calc-depo-amount" class="text-xs font-bold text-[#111947] block mb-1.5">
+            Nominal Penempatan Deposito (Rp)
+          </label>
+          <input type="number" id="calc-depo-amount" value="10000000" min="1000000" step="500000" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 font-mono text-base font-bold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+          <div class="grid grid-cols-4 gap-2 mt-2.5">
+            <button type="button" data-calc-preset="1000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">1 Juta</button>
+            <button type="button" data-calc-preset="5000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">5 Juta</button>
+            <button type="button" data-calc-preset="10000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">10 Juta</button>
+            <button type="button" data-calc-preset="50000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">50 Juta</button>
+          </div>
+          <p id="calc-depo-error" class="hidden text-[11px] text-rose-600 font-semibold mt-1.5">
+            Minimal penempatan deposito adalah Rp 1.000.000.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="calc-depo-tenor" class="text-xs font-bold text-[#111947] block mb-1.5">
+              Pilihan Tenor Deposito
+            </label>
+            <select id="calc-depo-tenor" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 text-xs font-semibold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+              <option value="1">1 Bulan (5,25% p.a.)</option>
+              <option value="3">3 Bulan (5,75% p.a.)</option>
+              <option value="6">6 Bulan (6,25% p.a.)</option>
+              <option value="12" selected>12 Bulan (6,75% p.a.)</option>
+              <option value="24">24 Bulan (6,50% p.a.)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-depo-rate" class="text-xs font-bold text-[#111947] block mb-1.5">
+              Suku Bunga Otomatis (% p.a.)
+            </label>
+            <input type="text" id="calc-depo-rate" value="6,75% / tahun" readonly class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 font-mono text-xs font-bold text-[#202B78] cursor-not-allowed">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="calc-depo-tax" class="text-xs font-bold text-[#111947]">
+              Persentase Pajak Simulasi (%)
+            </label>
+            <span class="text-[11px] text-[#525B88]">Default simulasi: 20%</span>
+          </div>
+          <input type="number" id="calc-depo-tax" value="20" min="0" max="100" step="0.5" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 font-mono text-sm font-bold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+        </div>
+
+        <!-- Formula Explanation & Disclaimer -->
+        <div class="bg-[#F5F4FF] rounded-2xl p-4 border border-[#DCD5FF] text-[11px] text-[#525B88] space-y-1.5 leading-relaxed">
+          <p class="font-bold text-[#202B78]">Cara Perhitungan Simulasi:</p>
+          <p>Hari tenor = jumlah bulan &times; 30 hari (estimasi). Bunga kotor = Nominal &times; (Suku bunga / 100) &times; (Hari tenor / 365). Pajak = Bunga kotor &times; (Persentase pajak / 100). Total pencairan = Nominal + (Bunga kotor &minus; Pajak).</p>
+          <p class="text-[10px] text-[#111947]/80 font-medium pt-1 border-t border-[#DCD5FF]">
+            Catatan: Hasil di atas hanya merupakan simulasi akademik, bukan penawaran bunga ataupun perhitungan resmi bank.
+          </p>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-[#111947] via-[#202B78] to-[#3B338C] rounded-3xl p-6 text-white flex flex-col justify-between shadow-xl">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-white/15">
+            <span class="text-xs font-semibold text-[#DCD5FF]">Ringkasan Hasil Simulasi</span>
+            <span id="calc-res-tenor-badge" class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold">12 Bulan (360 Hari)</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Nominal Penempatan</span>
+              <span id="calc-res-principal" class="font-mono font-bold text-white">Rp 10.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Tenor Deposito</span>
+              <span id="calc-res-tenor" class="font-semibold text-white">12 Bulan</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Suku Bunga Tahunan</span>
+              <span id="calc-res-rate" class="font-mono font-bold text-[#A58BFF]">6,75% p.a.</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-white/10">
+              <span class="text-[#DCD5FF]/85">Estimasi Bunga Kotor</span>
+              <span id="calc-res-gross" class="font-mono font-semibold text-white">Rp 665.753</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Estimasi Pajak (<span id="calc-res-tax-pct">20</span>%)</span>
+              <span id="calc-res-tax" class="font-mono font-semibold text-rose-300">- Rp 133.151</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Estimasi Bunga Bersih</span>
+              <span id="calc-res-net" class="font-mono font-bold text-emerald-300">Rp 532.603</span>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm">
+            <span class="text-[11px] text-[#DCD5FF] block">Estimasi Total Pencairan Saat Jatuh Tempo</span>
+            <div id="calc-res-total" class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+              Rp 10.532.603
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-apply-calc-deposito" type="button" class="btn-aksara-lavender w-full py-3.5 rounded-2xl font-bold text-xs sm:text-sm mt-5 cursor-pointer">
+          Simulasikan Penempatan Deposito Ini →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix -->
+  <div class="aksara-card rounded-3xl p-6 sm:p-8 overflow-hidden">
+    <h3 class="text-base sm:text-lg font-bold text-[#111947] mb-1">Perbandingan Spesifikasi Produk Simpanan</h3>
+    <p class="text-xs text-[#525B88] mb-6">Informasi transparan suku bunga, setoran awal, dan fasilitas penarikan</p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left text-slate-700">
+        <thead class="bg-[#F5F4FF] text-[#111947] font-bold uppercase text-[11px] border-b border-[#DCD5FF]">
+          <tr>
+            <th class="py-3 px-4">Parameter</th>
+            <th class="py-3 px-4 text-[#202B78]">Tabungan (Aksara Saver)</th>
+            <th class="py-3 px-4 text-indigo-700">Giro (Aksara Bisnis)</th>
+            <th class="py-3 px-4 text-emerald-700">Deposito (Aksara Maxima)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Target Nasabah</td>
+            <td class="py-3 px-4">Individu, Generasi Muda, Karyawan</td>
+            <td class="py-3 px-4">Badan Usaha (CV, PT) &amp; Perorangan Usaha</td>
+            <td class="py-3 px-4">Individu &amp; Korporasi untuk Investasi</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Setoran Awal Minimum</td>
+            <td class="py-3 px-4 font-mono font-medium">Rp 50.000</td>
+            <td class="py-3 px-4 font-mono font-medium">Rp 1.000.000</td>
+            <td class="py-3 px-4 font-mono font-medium">Rp 1.000.000</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Biaya Administrasi</td>
+            <td class="py-3 px-4 text-emerald-600 font-bold">Gratis (Rp 0)</td>
+            <td class="py-3 px-4">Rp 25.000 / bulan</td>
+            <td class="py-3 px-4 text-emerald-600 font-bold">Gratis (Rp 0)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Suku Bunga</td>
+            <td class="py-3 px-4 font-bold text-[#202B78]">3.75% p.a.</td>
+            <td class="py-3 px-4">1.75% - 2.50% p.a.</td>
+            <td class="py-3 px-4 font-bold text-emerald-600">5.25% - 6.75% p.a.</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Fasilitas Penarikan</td>
+            <td class="py-3 px-4">Kartu Debit Virtual &amp; ATM Bersama/GPN</td>
+            <td class="py-3 px-4 font-semibold text-[#202B78]">Buku Cek &amp; Bilyet Giro</td>
+            <td class="py-3 px-4">Bilyet Digital Deposito (Jatuh Tempo)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#111947]">Metode Pembukaan</td>
+            <td class="py-3 px-4">100% Online Instan</td>
+            <td class="py-3 px-4">Formulir Pendaftaran Bisnis</td>
+            <td class="py-3 px-4">Aplikasi Digital</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

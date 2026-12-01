@@ -1,0 +1,17 @@
+{
+  "name": "bank-aksara",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website simulasi perbankan digital Bank Aksara (Akses Keuangan Sederhana dan Terpercaya)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,22 @@
+/* =========================================================
+ * BANK AKSARA - DESIGN TOKENS & COLOR PALETTE
+ * ========================================================= */
+
+:root {
+  --aksara-deep-navy: #202B78;
+  --aksara-dark-navy: #111947;
+  --aksara-navy-mid: #2C3993;
+  --aksara-lavender: #A58BFF;
+  --aksara-lavender-deep: #8568F5;
+  --aksara-soft-lavender: #DCD5FF;
+  --aksara-light-bg: #F5F4FF;
+  --aksara-white: #FFFFFF;
+
+  --aksara-text-main: #111947;
+  --aksara-text-muted: #525B88;
+  --aksara-border-soft: rgba(32, 43, 120, 0.12);
+
+  --shadow-card: 0 12px 32px -10px rgba(17, 25, 71, 0.12), 0 4px 12px -4px rgba(165, 139, 255, 0.14);
+  --shadow-card-hover: 0 22px 44px -12px rgba(32, 43, 120, 0.22), 0 8px 20px -6px rgba(165, 139, 255, 0.28);
+  --shadow-glow: 0 0 28px rgba(165, 139, 255, 0.35);
+}

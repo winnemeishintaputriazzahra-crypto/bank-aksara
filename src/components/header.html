@@ -1,0 +1,93 @@
+<!-- ================= TOP NOTICE BAR ================= -->
+<div class="aksara-top-notice text-slate-200 text-xs py-2 px-4">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#A58BFF] animate-pulse"></span>
+      <span class="font-semibold text-white">BANK AKSARA</span>
+      <span class="hidden md:inline text-[#DCD5FF]/80">| Akses Keuangan Sederhana dan Terpercaya (Prototype Simulasi Akademik)</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px] text-[#DCD5FF]">
+      <span class="hidden sm:inline">Layanan Simulasi 24 Jam: <strong>1500-888</strong></span>
+      <span>care@bankaksara-simulasi.id</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER / NAVBAR ================= -->
+<header class="sticky top-0 z-40 aksara-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo Horizontal Bank Aksara -->
+      <div class="flex items-center cursor-pointer" data-nav-home>
+        <img src="/assets/logo-bank-aksara.png" alt="Bank Aksara" class="h-9 sm:h-11 object-contain">
+      </div>
+
+      <!-- Main Navigation Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-sm font-medium" aria-label="Navigasi Utama">
+        <button data-target-tab="tab-dashboard" class="aksara-nav-link is-active px-4 py-2 rounded-xl transition cursor-pointer">
+          Beranda
+        </button>
+        <button data-target-tab="tab-simpanan" class="aksara-nav-link px-4 py-2 rounded-xl transition cursor-pointer">
+          Produk Simpanan
+        </button>
+        <button data-target-tab="tab-kredit" class="aksara-nav-link px-4 py-2 rounded-xl transition cursor-pointer">
+          Produk Kredit
+        </button>
+        <button data-target-tab="tab-digital" class="aksara-nav-link px-4 py-2 rounded-xl transition cursor-pointer">
+          Layanan Transaksi
+        </button>
+        <button data-target-tab="tab-profil" class="aksara-nav-link px-4 py-2 rounded-xl transition cursor-pointer">
+          Tentang Kami
+        </button>
+      </nav>
+
+      <!-- Right Side Auth & Profile Widget -->
+      <div class="flex items-center gap-3">
+
+        <!-- STATE 1: GUEST -->
+        <div id="header-auth-guest" class="flex items-center gap-2">
+          <button data-action="open-register" class="btn-aksara-primary px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4 text-[#DCD5FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+            <span>Buka Rekening</span>
+          </button>
+        </div>
+
+        <!-- STATE 2: REGISTERED USER -->
+        <div id="header-auth-user" class="hidden flex items-center gap-3">
+          <div data-action="open-edit-profile" class="hidden sm:flex flex-col text-right cursor-pointer group" title="Klik untuk ubah Telepon, PIN, atau Email">
+            <span class="text-xs font-bold text-[#111947] group-hover:text-[#202B78] transition flex items-center justify-end gap-1">
+              <span class="user-name-display">-</span>
+              <svg class="w-3.5 h-3.5 text-[#525B88] group-hover:text-[#A58BFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+              </svg>
+            </span>
+            <span class="text-[11px] text-[#525B88] font-mono user-account-display">-</span>
+          </div>
+
+          <button data-action="open-edit-profile" class="w-10 h-10 rounded-2xl bg-[#202B78] hover:bg-[#111947] text-[#DCD5FF] font-bold text-sm flex items-center justify-center ring-2 ring-[#A58BFF]/40 shadow-sm user-avatar-initial transition cursor-pointer" title="Pengaturan Profil & PIN">
+            AK
+          </button>
+
+          <button data-action="reset-account" class="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition cursor-pointer" title="Keluar / Buka Rekening Lain">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation -->
+    <div class="flex lg:hidden overflow-x-auto py-2.5 gap-2 border-t border-slate-200/70 text-xs font-medium no-scrollbar">
+      <button data-target-tab="tab-dashboard" class="aksara-nav-link is-active px-3.5 py-1.5 rounded-xl whitespace-nowrap cursor-pointer">Beranda</button>
+      <button data-target-tab="tab-simpanan" class="aksara-nav-link px-3.5 py-1.5 rounded-xl whitespace-nowrap cursor-pointer">Produk Simpanan</button>
+      <button data-target-tab="tab-kredit" class="aksara-nav-link px-3.5 py-1.5 rounded-xl whitespace-nowrap cursor-pointer">Produk Kredit</button>
+      <button data-target-tab="tab-digital" class="aksara-nav-link px-3.5 py-1.5 rounded-xl whitespace-nowrap cursor-pointer">Layanan Transaksi</button>
+      <button data-target-tab="tab-profil" class="aksara-nav-link px-3.5 py-1.5 rounded-xl whitespace-nowrap cursor-pointer">Tentang Kami</button>
+    </div>
+  </div>
+</header>
