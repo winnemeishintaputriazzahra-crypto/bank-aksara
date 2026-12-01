@@ -4,27 +4,27 @@
 <div id="tab-dashboard" class="tab-content-panel space-y-8 tab-panel-animate">
 
   <!-- HERO / BANNER UTAMA IDENTITAS BANK AKSARA -->
-  <section class="rounded-3xl aksara-hero-gradient p-6 sm:p-10 lg:p-12 text-white relative overflow-hidden">
+  <section class="rounded-3xl aksara-hero-gradient p-7 sm:p-11 lg:p-14 text-white relative overflow-hidden">
     <!-- Decorative Blur Circles -->
     <div class="aksara-blur-orb -right-16 -top-16 w-80 h-80 bg-[#A58BFF]/30"></div>
     <div class="aksara-blur-orb -left-20 -bottom-20 w-80 h-80 bg-[#DCD5FF]/15"></div>
 
-    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-8 space-y-4">
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#DCD5FF] text-xs font-semibold backdrop-blur-md border border-white/20">
-          <span class="w-2 h-2 rounded-full bg-[#A58BFF] animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-[#A58BFF]"></span>
           <span>BANK AKSARA — Akses Keuangan Sederhana dan Terpercaya</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight">
+        <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15]">
           Solusi Keuangan Digital yang Sederhana dan Terpercaya.
         </h1>
 
-        <p class="text-[#DCD5FF]/95 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+        <p class="text-[#DCD5FF]/90 text-sm sm:text-base leading-relaxed max-w-xl">
           Kelola kebutuhan finansial dengan lebih mudah melalui layanan perbankan digital Bank Aksara. Nikmati kemudahan menabung, deposito, pengajuan kredit, transfer, dan berbagai transaksi dalam satu platform.
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3">
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
           <button data-action="open-account-trigger" class="btn-aksara-lavender px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             <span>Buka Rekening Baru</span>
@@ -36,25 +36,20 @@
         </div>
       </div>
 
-      <!-- Floating Decorative Logo & Glass Highlight -->
-      <div class="lg:col-span-4 flex flex-col items-center justify-center relative">
-        <div class="aksara-glass-card rounded-3xl p-6 w-full max-w-xs text-center space-y-4 animate-aksara-float">
-          <div class="w-20 h-20 mx-auto rounded-2xl bg-white/95 p-3 shadow-lg flex items-center justify-center">
-            <img src="/assets/icon-bank-aksara.png" alt="Ikon Bank Aksara" class="w-full h-full object-contain">
-          </div>
-          <div>
-            <p class="text-xs font-bold text-white tracking-wide uppercase">Ekosistem Digital Terpadu</p>
-            <p class="text-[11px] text-[#DCD5FF] mt-1">Simpanan • Kredit • Transaksi • Kalkulator Deposito</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/15 text-[11px]">
-            <div class="bg-white/10 rounded-xl p-2">
-              <span class="block text-[#DCD5FF]">Bunga Deposito</span>
-              <span class="font-bold text-white">s.d 6.75% p.a.</span>
-            </div>
-            <div class="bg-white/10 rounded-xl p-2">
-              <span class="block text-[#DCD5FF]">Plafon Kredit</span>
-              <span class="font-bold text-white">s.d Rp 500 Jt</span>
-            </div>
+      <!-- Minimalist Floating Glassmorphism Logo Symbol -->
+      <div class="lg:col-span-5 flex items-center justify-center relative py-4 lg:py-0">
+        <!-- Decorative Blur Circles around logo -->
+        <div class="absolute -top-4 right-10 sm:right-16 w-36 h-36 rounded-full bg-[#A58BFF]/30 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-4 left-10 sm:left-16 w-32 h-32 rounded-full bg-[#DCD5FF]/20 blur-2xl pointer-events-none"></div>
+
+        <div class="relative flex items-center justify-center animate-aksara-float">
+          <div class="aksara-hero-logo-shell relative w-52 h-52 sm:w-60 sm:h-60 rounded-[2.25rem] flex items-center justify-center">
+            <div class="aksara-hero-logo-glow absolute inset-5 rounded-full"></div>
+            <img
+              src="/assets/icon-bank-aksara.png"
+              alt="Simbol Bank Aksara"
+              class="relative z-10 w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-[0_14px_28px_rgba(17,25,71,0.45)]"
+            >
           </div>
         </div>
       </div>
@@ -63,9 +58,9 @@
 
   <!-- ================= 4 CORE COMPONENT TILES ================= -->
   <section>
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-base sm:text-lg font-bold text-[#111947]">Layanan Utama Ekosistem Bank Aksara</h2>
-      <span class="text-xs text-[#525B88]">Pilih modul layanan</span>
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-base sm:text-lg font-bold text-[#111947]">Layanan Utama Bank Aksara</h2>
+      <span class="text-xs text-[#525B88]">Pilih layanan</span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -148,8 +143,8 @@
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
       </div>
       <div>
-        <h3 class="text-base sm:text-lg font-bold text-[#111947]">Belum Memiliki Rekening Simulasi Bank Aksara?</h3>
-        <p class="text-xs sm:text-sm text-[#525B88] mt-0.5">Buka rekening tabungan Aksara Saver secara online untuk mencoba fitur kartu ATM 3D, transfer simulasi, pembayaran tagihan, dan QRIS Aksara Pay.</p>
+        <h3 class="text-base sm:text-lg font-bold text-[#111947]">Belum Memiliki Rekening Bank Aksara?</h3>
+        <p class="text-xs sm:text-sm text-[#525B88] mt-0.5">Buka rekening tabungan Aksara Saver secara online untuk menikmati fitur kartu ATM 3D, transfer dana, pembayaran tagihan, dan QRIS Aksara Pay.</p>
       </div>
     </div>
     <button data-action="open-register" class="btn-aksara-primary w-full md:w-auto px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer">
@@ -185,7 +180,7 @@
 
           <div class="my-6">
             <div class="flex items-center gap-2 text-xs text-[#525B88] mb-1">
-              <span>Saldo Efektif Simulasi</span>
+              <span>Saldo Efektif</span>
               <button data-action="toggle-balance" class="text-slate-400 hover:text-[#202B78] eye-icon-balance cursor-pointer" title="Sembunyikan/Tampilkan Saldo">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
               </button>
@@ -294,12 +289,12 @@
                 </div>
               </div>
               <p class="text-[9px] text-slate-300 mt-2 leading-tight">
-                Kartu simulasi milik Prototype Akademik Bank Aksara. Hubungi layanan simulasi Aksara Care 1500-888 untuk informasi lebih lanjut.
+                Kartu debit digital Bank Aksara. Jaga kerahasiaan PIN dan informasi keamanan kartu Anda.
               </p>
             </div>
 
             <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
-              <span class="text-[10px] text-slate-300">Layanan Simulasi: 1500-888</span>
+              <span class="text-[10px] text-slate-300">Bank Aksara Digital</span>
               <button data-action="flip-card" class="text-[11px] text-[#DCD5FF] hover:text-white font-semibold underline cursor-pointer">
                 Lihat Depan Kartu
               </button>

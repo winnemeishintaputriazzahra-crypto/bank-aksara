@@ -1,22 +1,16 @@
 /**
- * BANK AKSARA - DATA PRODUK & KONFIGURASI SISTEM (SIMULASI AKADEMIK)
+ * BANK AKSARA - DATA PRODUK & KONFIGURASI SISTEM
  */
 
 export const INITIAL_BANK_DATA = {
   bankProfile: {
     name: 'Bank Aksara',
-    fullName: 'Bank Aksara Digital (Prototype Akademik)',
+    fullName: 'Bank Aksara Digital',
     acronym: 'Akses Keuangan Sederhana dan Terpercaya',
     tagline: 'Akses Keuangan Sederhana dan Terpercaya.',
     narrative:
-      'Bank Aksara merupakan konsep layanan perbankan digital yang menghadirkan akses keuangan sederhana dan terpercaya. Melalui pemanfaatan teknologi digital, Bank Aksara berkomitmen memberikan kemudahan dalam mengakses layanan keuangan, mengelola dana, melakukan transaksi, serta memperoleh informasi produk perbankan secara praktis dan transparan. Bank Aksara hadir untuk mendukung kebutuhan finansial masyarakat melalui pengalaman perbankan digital yang mudah dipahami, nyaman, dan modern.',
-    established: '2026',
-    callCenter: '1500-888 (Simulasi)',
-    email: 'care@bankaksara-simulasi.id',
-    website: 'www.bankaksara-simulasi.id',
-    address: 'Gedung Simulasi Perbankan Digital, Jl. Jenderal Sudirman No. 45, Palembang 30129',
-    simulationNotice:
-      'Website ini merupakan prototype/simulasi proyek akademik. Seluruh data rekening, saldo, transaksi, suku bunga, dan pengajuan kredit merupakan data simulasi dan bukan layanan perbankan resmi.'
+      'Bank Aksara merupakan konsep layanan perbankan digital yang menghadirkan akses keuangan sederhana dan terpercaya. Melalui pemanfaatan teknologi digital, Bank Aksara berkomitmen memberikan kemudahan dalam mengakses layanan keuangan, mengelola dana, melakukan transaksi, serta memperoleh informasi produk perbankan secara praktis dan transparan.',
+    established: '2026'
   },
 
   currentUser: null,
@@ -95,7 +89,7 @@ export const INITIAL_BANK_DATA = {
       name: 'Aksara Maxima Deposito',
       badge: 'Imbal Hasil Tinggi',
       tagline:
-        'Simulasi investasi berjangka dengan imbal hasil optimal, transparan, dan pilihan tenor fleksibel.',
+        'Investasi berjangka dengan imbal hasil optimal, transparan, dan pilihan tenor fleksibel.',
       interestRate: '5.25% - 6.75% p.a.',
       minDeposit: 1000000,
       minBalance: 1000000,
