@@ -70,7 +70,7 @@ export function renderAuthState(app) {
  */
 export function ensureAccountExists(app) {
   if (!app.state.currentUser) {
-    showToast('Silakan buka rekening simulasi Bank Aksara terlebih dahulu untuk bertransaksi.', 'warning');
+    showToast('Silakan buka rekening Bank Aksara terlebih dahulu untuk bertransaksi.', 'warning');
     openModal('modal-buka-rekening');
     return false;
   }
@@ -152,7 +152,7 @@ export function handleRegisterAccount(app, e) {
   document.getElementById('success-acc-deposit').textContent = formatIDR(initialDeposit);
   openModal('modal-reg-success');
 
-  showToast(`Selamat datang di Bank Aksara, ${fullName}! Rekening simulasi Anda telah aktif.`, 'success');
+  showToast(`Selamat datang di Bank Aksara, ${fullName}! Rekening Anda telah aktif.`, 'success');
 }
 
 /**
@@ -160,11 +160,11 @@ export function handleRegisterAccount(app, e) {
  * @param {import('../app/BankAksaraApp.js').BankAksaraApp} app
  */
 export function resetAccount(app) {
-  if (confirm('Apakah Anda ingin keluar dan membuka rekening simulasi baru?')) {
+  if (confirm('Apakah Anda ingin keluar dan membuka rekening baru?')) {
     app.state.currentUser = null;
     app.state.transactions = [];
     app.saveState();
-    showToast('Akun simulasi berhasil dikeluarkan. Anda dapat membuka rekening baru.', 'info');
+    showToast('Akun berhasil dikeluarkan. Anda dapat membuka rekening baru.', 'info');
     setTimeout(() => window.location.reload(), 300);
   }
 }
@@ -176,7 +176,7 @@ export function resetAccount(app) {
 export function handleOpenAccountTrigger(app) {
   if (app.state.currentUser) {
     switchTab('tab-dashboard');
-    showToast('Anda sudah memiliki rekening simulasi aktif di Bank Aksara.', 'info');
+    showToast('Anda sudah memiliki rekening aktif di Bank Aksara.', 'info');
   } else {
     openModal('modal-buka-rekening');
   }

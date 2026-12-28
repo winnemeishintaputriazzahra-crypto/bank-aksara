@@ -4,10 +4,30 @@
 
 @keyframes aksara-float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) scale(1);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@keyframes aksara-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aksara-glow-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
   }
 }
 
@@ -46,7 +66,15 @@
 }
 
 .animate-aksara-float {
-  animation: aksara-float 4.5s ease-in-out infinite;
+  animation: aksara-float 4.2s ease-in-out infinite;
+}
+
+.animate-aksara-orbit {
+  animation: aksara-orbit-spin 16s linear infinite;
+}
+
+.animate-aksara-glow {
+  animation: aksara-glow-pulse 3.8s ease-in-out infinite;
 }
 
 .animate-aksara-float-slow {
@@ -67,6 +95,8 @@
   }
 
   .animate-aksara-float,
+  .animate-aksara-orbit,
+  .animate-aksara-glow,
   .animate-aksara-float-slow,
   .tab-panel-animate,
   .scanner-laser,

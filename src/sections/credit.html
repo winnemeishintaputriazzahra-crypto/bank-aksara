@@ -17,4 +17,122 @@
   <!-- Credit Products Grid -->
   <div id="kredit-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
+  <!-- ================= KALKULATOR ANGSURAN KREDIT ================= -->
+  <section id="credit-calculator-section" class="aksara-card rounded-3xl p-6 sm:p-8 border border-[#DCD5FF]">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#202B78] to-[#8568F5] text-white flex items-center justify-center shadow-md flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8568F5]">Kalkulator Kredit</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#111947]">Kalkulator Estimasi Angsuran Kredit</h3>
+          <p class="text-xs text-[#525B88]">Hitung perkiraan cicilan bulanan untuk KTA Aksara Flexi maupun Aksara Modal Usaha UMKM.</p>
+        </div>
+      </div>
+      <span id="calc-credit-range-hint" class="px-3 py-1.5 rounded-full bg-[#F5F4FF] text-[#202B78] text-xs font-bold border border-[#DCD5FF] self-start md:self-center">
+        Plafon: Rp 3.000.000 s.d Rp 100.000.000
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+      <!-- Input Panel -->
+      <div class="lg:col-span-6 space-y-5">
+        <div>
+          <label for="calc-credit-product" class="text-xs font-bold text-[#111947] block mb-1.5">
+            Pilih Produk Kredit
+          </label>
+          <select id="calc-credit-product" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 text-xs font-semibold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+            <option value="kredit-konsumtif" selected>KTA Aksara Flexi (Bunga 0,88% flat/bulan)</option>
+            <option value="kredit-umkm">Aksara Modal Usaha UMKM (Bunga 6,00% efektif/tahun)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="calc-credit-amount" class="text-xs font-bold text-[#111947] block mb-1.5">
+            Nominal Plafon Pinjaman (Rp)
+          </label>
+          <input type="number" id="calc-credit-amount" value="25000000" min="3000000" max="100000000" step="1000000" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 font-mono text-base font-bold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+          <div class="grid grid-cols-4 gap-2 mt-2.5">
+            <button type="button" data-credit-preset="10000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">10 Juta</button>
+            <button type="button" data-credit-preset="25000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">25 Juta</button>
+            <button type="button" data-credit-preset="50000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">50 Juta</button>
+            <button type="button" data-credit-preset="100000000" class="py-1.5 rounded-xl bg-[#F5F4FF] hover:bg-[#DCD5FF] text-[#202B78] text-[11px] font-mono font-semibold transition cursor-pointer">100 Juta</button>
+          </div>
+          <p id="calc-credit-error" class="hidden text-[11px] text-rose-600 font-semibold mt-1.5"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="calc-credit-tenor" class="text-xs font-bold text-[#111947] block mb-1.5">
+              Tenor Pinjaman
+            </label>
+            <select id="calc-credit-tenor" class="w-full bg-[#F5F4FF] border border-[#DCD5FF] rounded-2xl px-4 py-3 text-xs font-semibold text-[#111947] focus:outline-none focus:ring-2 focus:ring-[#A58BFF]">
+              <option value="12" selected>12 Bulan</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-credit-rate" class="text-xs font-bold text-[#111947] block mb-1.5">
+              Suku Bunga Produk
+            </label>
+            <input type="text" id="calc-credit-rate" value="0,88% flat / bln (10,56% p.a.)" readonly class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 font-mono text-xs font-bold text-[#202B78] cursor-not-allowed">
+          </div>
+        </div>
+
+        <div class="bg-[#F5F4FF] rounded-2xl p-4 border border-[#DCD5FF] text-[11px] text-[#525B88] space-y-1.5 leading-relaxed">
+          <p class="font-bold text-[#202B78]">Metode Perhitungan:</p>
+          <p><strong class="text-[#111947]">KTA Aksara Flexi (Flat):</strong> Angsuran bulanan = (Plafon &divide; Tenor) + (Plafon &times; 0,88%).</p>
+          <p><strong class="text-[#111947]">Aksara Modal Usaha UMKM (Efektif Anuitas):</strong> Perhitungan angsuran tetap berbasis bunga efektif 6,00% per tahun.</p>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-[#111947] via-[#202B78] to-[#3B338C] rounded-3xl p-6 text-white flex flex-col justify-between shadow-xl">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-white/15">
+            <span class="text-xs font-semibold text-[#DCD5FF]">Ringkasan Estimasi Kredit</span>
+            <span id="calc-credit-res-badge" class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold">KTA Aksara Flexi • 12 Bln</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm">
+            <span class="text-[11px] text-[#DCD5FF] block">Estimasi Angsuran per Bulan</span>
+            <div id="calc-credit-res-monthly" class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+              Rp 2.303.333
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs pt-1">
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Plafon Pinjaman</span>
+              <span id="calc-credit-res-principal" class="font-mono font-bold text-white">Rp 25.000.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Suku Bunga</span>
+              <span id="calc-credit-res-rate" class="font-mono font-semibold text-[#A58BFF]">0,88% flat / bln</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Biaya Admin / Provisi</span>
+              <span id="calc-credit-res-admin" class="font-mono font-semibold text-white">Rp 375.000</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-white/10">
+              <span class="text-[#DCD5FF]/85">Total Estimasi Bunga</span>
+              <span id="calc-credit-res-interest" class="font-mono font-semibold text-amber-200">Rp 2.640.000</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#DCD5FF]/85">Total Pengembalian (Pokok + Bunga)</span>
+              <span id="calc-credit-res-total" class="font-mono font-bold text-emerald-300">Rp 27.640.000</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-apply-calc-credit" type="button" class="btn-aksara-lavender w-full py-3.5 rounded-2xl font-bold text-xs sm:text-sm mt-5 cursor-pointer">
+          Ajukan Kredit Ini Sekarang →
+        </button>
+      </div>
+    </div>
+  </section>
+
 </div>

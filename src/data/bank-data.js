@@ -103,7 +103,7 @@ export const INITIAL_BANK_DATA = {
         { tenor: 24, rate: 6.50, label: '24 Bulan' }
       ],
       benefits: [
-        'Suku bunga deposito simulasi kompetitif s.d 6.75% p.a.',
+        'Suku bunga deposito kompetitif s.d 6.75% p.a.',
         'Pilihan perpanjangan otomatis fleksibel: ARO Pokok, ARO Pokok + Bunga, atau Non-ARO',
         'Bunga dapat langsung dicairkan ke rekening Aksara Saver setiap bulan',
         'Pembukaan 100% digital tanpa antre di kantor cabang',

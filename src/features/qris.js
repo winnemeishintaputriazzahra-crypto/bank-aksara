@@ -86,7 +86,7 @@ export function handleSimulateBuyerPayment(app) {
 
   closeModal('modal-qris-hub');
   showToast(
-    `Sukses! Pembeli telah membayar ${formatIDR(amount)} melalui QRIS. Saldo simulasi Anda bertambah!`,
+    `Sukses! Pembeli telah membayar ${formatIDR(amount)} melalui QRIS. Saldo Anda bertambah!`,
     'success'
   );
   showReceiptModal(app, newRecord);

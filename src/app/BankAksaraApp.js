@@ -16,6 +16,7 @@ import {
 } from '../features/authentication.js';
 import { setupChatbot } from '../features/chatbot.js';
 import { handleLoanSubmit, renderCreditProducts } from '../features/credit.js';
+import { initCreditCalculator } from '../features/credit-calculator.js';
 import { initDepositCalculator } from '../features/deposit-calculator.js';
 import { closeModal, openModal, setupNavigation, switchTab } from '../features/navigation.js';
 import {
@@ -36,6 +37,7 @@ import {
   handleTransferSubmit,
   renderTransactionHistory,
   searchTransactions,
+  updateTransferMethodInfo,
   verifyAndExecuteTx
 } from '../features/transactions.js';
 
@@ -55,6 +57,7 @@ export class BankAksaraApp {
     renderSavingsProducts(this);
     renderCreditProducts(this);
     initDepositCalculator();
+    initCreditCalculator();
     renderTransactionHistory(this);
     setupChatbot();
     this.bindEvents();
@@ -157,6 +160,9 @@ export class BankAksaraApp {
     document
       .getElementById('form-transfer')
       ?.addEventListener('submit', (e) => handleTransferSubmit(this, e));
+    document.getElementById('transfer-bank')?.addEventListener('change', updateTransferMethodInfo);
+    document.getElementById('transfer-method')?.addEventListener('change', updateTransferMethodInfo);
+    updateTransferMethodInfo();
     document
       .getElementById('form-pembayaran')
       ?.addEventListener('submit', (e) => handleBillSubmit(this, e));

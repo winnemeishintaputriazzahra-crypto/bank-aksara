@@ -33,7 +33,7 @@ export function handleOpenGiroSubmit(e) {
 
   closeModal('modal-buka-giro');
   showToast(
-    `Pengajuan simulasi Giro Bisnis untuk ${company} telah diterima dan dicatat.`,
+    `Pengajuan Giro Bisnis untuk ${company} telah diterima dan dicatat.`,
     'success'
   );
 }
@@ -49,6 +49,7 @@ export function handleOpenDepositoSubmit(app, e) {
 
   const amount = parseFloat(document.getElementById('depo-reg-amount').value);
   const tenor = document.getElementById('depo-reg-tenor').value;
+  const rollover = document.getElementById('depo-reg-rollover')?.value || 'ARO Pokok';
 
   if (!isValidAmount(amount, 1000000)) {
     showToast('Penempatan deposito minimal Rp 1.000.000.', 'error');
@@ -75,7 +76,7 @@ export function handleOpenDepositoSubmit(app, e) {
     fee: 0,
     total: amount,
     status: 'Berhasil',
-    notes: `Penempatan deposito berjangka ${tenor} bulan dialokasikan`
+    notes: `Penempatan deposito berjangka ${tenor} bulan (${rollover}) dialokasikan`
   });
 
   app.saveState();

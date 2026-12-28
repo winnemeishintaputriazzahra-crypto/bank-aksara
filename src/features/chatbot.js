@@ -6,24 +6,24 @@
 export function getChatbotResponse(q) {
   const text = q.toLowerCase();
   if (text.includes('buka rekening') || text.includes('tabungan')) {
-    return 'Untuk membuka rekening simulasi <b>Aksara Saver</b>, siapkan data e-KTP dan setoran awal minimal Rp 50.000. Klik tombol <i>"Buka Rekening"</i> di header untuk aktivasi instan.';
+    return 'Untuk membuka rekening <b>Aksara Saver</b>, siapkan data e-KTP dan setoran awal minimal Rp 50.000. Klik tombol <i>"Buka Rekening"</i> di header untuk aktivasi instan.';
   }
   if (text.includes('qris') || text.includes('bayar') || text.includes('terima')) {
-    return 'Pada <b>QRIS Aksara Pay</b>, Anda dapat mensimulasikan <b>Terima Pembayaran dari Pembeli</b> (saldo bertambah) maupun <b>Bayar ke Merchant Toko</b>.';
+    return 'Pada <b>QRIS Aksara Pay</b>, Anda dapat melakukan <b>Terima Pembayaran dari Pembeli</b> (saldo bertambah) maupun <b>Bayar ke Merchant Toko</b>.';
   }
   if (text.includes('profil') || text.includes('ganti') || text.includes('pin') || text.includes('telepon')) {
     return 'Anda dapat mengubah nomor telepon, email, dan 6-digit PIN keamanan kapan saja dengan mengklik <b>Profil / Kartu ATM</b> Anda di dashboard.';
   }
-  if (text.includes('bunga') || text.includes('deposito') || text.includes('kalkulator')) {
-    return 'Suku bunga simulasi deposito <b>Aksara Maxima</b> mulai dari <b>5,25% hingga 6,75% p.a.</b> (tenor 1 s.d 24 bulan). Anda juga bisa menghitung estimasi bunga bersih di <b>Kalkulator Bunga Deposito</b> pada halaman Produk Simpanan.';
+  if (text.includes('bunga') || text.includes('deposito') || text.includes('kalkulator') || text.includes('aro')) {
+    return 'Suku bunga deposito <b>Aksara Maxima</b> mulai dari <b>5,25% hingga 6,75% p.a.</b> (tenor 1 s.d 24 bulan) dengan pilihan instruksi jatuh tempo <b>ARO</b> maupun <b>Non-ARO</b>. Anda juga bisa menghitung estimasi bunga bersih di <b>Kalkulator Bunga Deposito</b> pada halaman Produk Simpanan.';
   }
   if (text.includes('kredit') || text.includes('pinjaman') || text.includes('umkm') || text.includes('kta')) {
-    return 'Bank Aksara menyediakan dua produk kredit simulasi: <b>KTA Aksara Flexi</b> (plafon s.d Rp 100 Juta) dan <b>Aksara Modal Usaha UMKM</b> (plafon s.d Rp 500 Juta). Cek detail dan persyaratannya di menu <b>Produk Kredit</b>.';
+    return 'Bank Aksara menyediakan dua produk kredit: <b>KTA Aksara Flexi</b> (plafon s.d Rp 100 Juta) dan <b>Aksara Modal Usaha UMKM</b> (plafon s.d Rp 500 Juta). Anda dapat menghitung estimasi angsuran menggunakan <b>Kalkulator Angsuran Kredit</b> di menu <b>Produk Kredit</b>.';
   }
-  if (text.includes('transfer') || text.includes('bi-fast') || text.includes('biaya')) {
-    return 'Transfer menggunakan <b>BI-FAST</b> di simulasi Bank Aksara gratis hingga 50x per bulan, dan transfer ke sesama rekening Bank Aksara selalu bebas biaya.';
+  if (text.includes('transfer') || text.includes('bi-fast') || text.includes('rtgs') || text.includes('kliring') || text.includes('sknbi') || text.includes('rto') || text.includes('biaya')) {
+    return 'Bank Aksara mendukung transfer antarbank melalui <b>BI-FAST</b> (gratis kuota Aksara Saver, maks. Rp 250 Jt), <b>RTO / Real Time Online</b> (biaya Rp 6.500, maks. Rp 50 Jt), <b>Kliring / SKNBI</b> (biaya Rp 2.900, maks. Rp 1 M), dan <b>RTGS</b> (biaya Rp 25.000, min. di atas Rp 100 Jt). Transfer sesama Bank Aksara selalu gratis!';
   }
-  return 'Halo! Terima kasih telah menghubungi Aksara Care. Kami siap membantu informasi seputar Produk Simpanan, Kalkulator Deposito, Produk Kredit, dan Layanan Transaksi Bank Aksara (Akses Keuangan Sederhana dan Terpercaya).';
+  return 'Halo! Terima kasih telah menghubungi Aksara Care. Kami siap membantu informasi seputar Produk Simpanan (termasuk Deposito ARO/Non-ARO), Produk Kredit &amp; Kalkulator Angsuran, dan Layanan Transaksi Bank Aksara.';
 }
 
 /**

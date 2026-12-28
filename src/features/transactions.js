@@ -34,7 +34,7 @@ export function renderTransactionHistory(app) {
       <div class="text-center py-12 text-slate-400">
         <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
         <p class="font-medium text-[#111947]">Belum ada riwayat transaksi</p>
-        <p class="text-xs text-[#525B88] mt-1">Lakukan transaksi simulasi untuk melihat catatan mutasi di sini.</p>
+        <p class="text-xs text-[#525B88] mt-1">Lakukan transaksi untuk melihat catatan mutasi di sini.</p>
       </div>
     `;
     return;
@@ -195,6 +195,59 @@ export function verifyAndExecuteTx(app) {
   app.currentPendingTx = null;
 }
 
+const TRANSFER_METHOD_RULES = {
+  'BI-FAST': {
+    label: 'BI-FAST',
+    min: 10000,
+    max: 250000000,
+    fee: 0,
+    info: '<strong class="text-[#202B78]">BI-FAST:</strong> Biaya Rp 0 (Kuota Aksara Saver) • Min. Rp 10.000 – Maks. Rp 250.000.000 • Real-time 24/7.'
+  },
+  RTO: {
+    label: 'Real Time Online (RTO)',
+    min: 10000,
+    max: 50000000,
+    fee: 6500,
+    info: '<strong class="text-[#202B78]">RTO (Real Time Online):</strong> Biaya Rp 6.500 • Min. Rp 10.000 – Maks. Rp 50.000.000 • Real-time 24/7.'
+  },
+  SKNBI: {
+    label: 'Kliring (SKNBI)',
+    min: 10000,
+    max: 1000000000,
+    fee: 2900,
+    info: '<strong class="text-[#202B78]">Kliring (SKNBI):</strong> Biaya Rp 2.900 • Min. Rp 10.000 – Maks. Rp 1.000.000.000 • Mengikuti sesi kliring hari kerja.'
+  },
+  RTGS: {
+    label: 'RTGS',
+    min: 100000001,
+    max: Infinity,
+    fee: 25000,
+    info: '<strong class="text-[#202B78]">RTGS:</strong> Biaya Rp 25.000 • Min. Rp 100.000.001 (&gt; Rp 100 Juta) • Jam operasional BI hari kerja.'
+  }
+};
+
+/**
+ * Memperbarui informasi metode transfer pada modal Transfer Dana.
+ */
+export function updateTransferMethodInfo() {
+  const bankSelect = document.getElementById('transfer-bank');
+  const methodSelect = document.getElementById('transfer-method');
+  const infoEl = document.getElementById('transfer-method-info');
+  const amountInput = document.getElementById('transfer-amount');
+  if (!methodSelect || !infoEl) return;
+
+  const isInternal = bankSelect?.value === 'AKSARA';
+  const rule = TRANSFER_METHOD_RULES[methodSelect.value] || TRANSFER_METHOD_RULES['BI-FAST'];
+
+  if (isInternal) {
+    infoEl.innerHTML = '<strong class="text-[#202B78]">Sesama Bank Aksara:</strong> Gratis biaya admin (Rp 0) • Instan 24/7.';
+    if (amountInput) amountInput.min = '10000';
+  } else {
+    infoEl.innerHTML = rule.info;
+    if (amountInput) amountInput.min = String(rule.min);
+  }
+}
+
 /**
  * Menangani submit Transfer Dana.
  * @param {import('../app/BankAksaraApp.js').BankAksaraApp} app
@@ -216,7 +269,21 @@ export function handleTransferSubmit(app, e) {
     return;
   }
 
-  const fee = method === 'BI-FAST' || bankSelect.value === 'AKSARA' ? 0 : 2500;
+  const isInternal = bankSelect.value === 'AKSARA';
+  const rule = TRANSFER_METHOD_RULES[method] || TRANSFER_METHOD_RULES['BI-FAST'];
+
+  if (!isInternal) {
+    if (amount < rule.min) {
+      showToast(`Nominal minimal untuk ${rule.label} adalah ${formatIDR(rule.min)}.`, 'error');
+      return;
+    }
+    if (Number.isFinite(rule.max) && amount > rule.max) {
+      showToast(`Nominal maksimal untuk ${rule.label} adalah ${formatIDR(rule.max)}.`, 'error');
+      return;
+    }
+  }
+
+  const fee = isInternal ? 0 : rule.fee;
   const totalDeduction = amount + fee;
 
   if (app.state.currentUser.balance < totalDeduction) {
@@ -227,13 +294,13 @@ export function handleTransferSubmit(app, e) {
   app.currentPendingTx = {
     type: 'DEBET',
     category: 'Transfer',
-    title: `Transfer ke ${bankSelect.value} ${recipientName}`,
+    title: `Transfer ${isInternal ? 'Sesama' : rule.label} ke ${bankSelect.value} ${recipientName}`,
     account: `${bankSelect.value} - ${targetAccount} a.n ${recipientName}`,
     amount,
     fee,
     totalDeduction,
     method,
-    notes
+    notes: `${notes} (${isInternal ? 'Sesama Bank Aksara' : rule.label})`
   };
 
   closeModal('modal-transfer');

@@ -62,7 +62,7 @@ export function handleLoanSubmit(e) {
 
   closeModal('modal-pengajuan-kredit');
   showToast(
-    `Pengajuan kredit simulasi sebesar ${formatIDR(amount)} (Tenor ${tenor} Bulan) atas nama ${applicantName} berhasil dikirim untuk verifikasi.`,
+    `Pengajuan kredit sebesar ${formatIDR(amount)} (Tenor ${tenor} Bulan) atas nama ${applicantName} berhasil dikirim untuk verifikasi.`,
     'success'
   );
 }

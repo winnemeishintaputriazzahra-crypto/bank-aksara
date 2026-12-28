@@ -54,6 +54,7 @@ export function initDepositCalculator() {
   const tenorSelect = document.getElementById('calc-depo-tenor');
   const rateInput = document.getElementById('calc-depo-rate');
   const taxInput = document.getElementById('calc-depo-tax');
+  const rolloverSelect = document.getElementById('calc-depo-rollover');
   const errorEl = document.getElementById('calc-depo-error');
   const applyBtn = document.getElementById('btn-apply-calc-deposito');
 
@@ -89,11 +90,19 @@ export function initDepositCalculator() {
     document.getElementById('calc-res-tax').textContent = `- ${formatIDR(Math.round(result.taxAmount))}`;
     document.getElementById('calc-res-net').textContent = formatIDR(Math.round(result.netInterest));
     document.getElementById('calc-res-total').textContent = formatIDR(Math.round(result.totalPayout));
+
+    const rolloverResEl = document.getElementById('calc-res-rollover');
+    if (rolloverResEl && rolloverSelect) {
+      rolloverResEl.textContent = rolloverSelect.value;
+    }
   };
 
   amountInput.addEventListener('input', updateCalculation);
   tenorSelect.addEventListener('change', updateCalculation);
   taxInput.addEventListener('input', updateCalculation);
+  if (rolloverSelect) {
+    rolloverSelect.addEventListener('change', updateCalculation);
+  }
 
   document.querySelectorAll('[data-calc-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -106,9 +115,11 @@ export function initDepositCalculator() {
     applyBtn.addEventListener('click', () => {
       const modalAmount = document.getElementById('depo-reg-amount');
       const modalTenor = document.getElementById('depo-reg-tenor');
+      const modalRollover = document.getElementById('depo-reg-rollover');
       const val = parseFloat(amountInput.value);
       if (modalAmount) modalAmount.value = !Number.isNaN(val) && val >= MIN_DEPOSIT ? val : MIN_DEPOSIT;
       if (modalTenor) modalTenor.value = tenorSelect.value;
+      if (modalRollover && rolloverSelect) modalRollover.value = rolloverSelect.value;
       openModal('modal-buka-deposito');
     });
   }
