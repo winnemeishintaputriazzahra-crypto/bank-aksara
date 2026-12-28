@@ -70,7 +70,25 @@
 }
 
 .animate-aksara-orbit {
-  animation: aksara-orbit-spin 16s linear infinite;
+  animation: aksara-orbit-spin 10s linear infinite;
+}
+
+.animate-aksara-orbit-reverse {
+  animation: aksara-orbit-spin 15s linear infinite reverse;
+}
+
+.aksara-orbit-halo {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(165, 139, 255, 0.15) 60deg,
+    rgba(165, 139, 255, 0.7) 130deg,
+    rgba(220, 213, 255, 0.95) 170deg,
+    rgba(165, 139, 255, 0.25) 230deg,
+    transparent 300deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
 }
 
 .animate-aksara-glow {
@@ -96,6 +114,7 @@
 
   .animate-aksara-float,
   .animate-aksara-orbit,
+  .animate-aksara-orbit-reverse,
   .animate-aksara-glow,
   .animate-aksara-float-slow,
   .tab-panel-animate,
